@@ -42,8 +42,14 @@ export default function CalendarPage() {
     setLoading(true);
     try {
       const res = await fetch(`/api/calendar?month=${monthStr}`);
+      if (!res.ok) {
+        throw new Error(`Failed to fetch posts: ${res.status}`);
+      }
       const data = await res.json();
       setPosts(data);
+    } catch (error) {
+      console.error("Error loading posts:", error);
+      setPosts([]);
     } finally {
       setLoading(false);
     }

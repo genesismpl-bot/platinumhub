@@ -7,7 +7,9 @@ import { ProductCatalog } from "./product-catalog";
 export const dynamic = "force-dynamic";
 
 export default async function ProductsPage() {
-  const products = await prisma.product.findMany({ orderBy: { createdAt: "desc" } });
+  const products = await prisma.product.findMany({
+    orderBy: { createdAt: "desc" },
+  });
 
   return (
     <div>
